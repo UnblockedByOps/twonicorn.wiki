@@ -3,6 +3,7 @@
 * apache-httpd-2.2.x
 * mod_ssl
 * mod_wsgi
+* mysql db
 * Python 2.7
 * virtualenv
 * pip
