@@ -12,6 +12,8 @@
 
 ## Web UI
 
+Theoretically any modern websever with ssl and wsgi support will work, but for the purposes of this documentation we will be describing an apache-httpd-2.2.x install.
+
 ## Artifact Injection
 
 ## Artifact Deployment
