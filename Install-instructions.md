@@ -24,7 +24,9 @@ Theoretically any modern websever with ssl and wsgi support will work, but for t
 >     pip install --allow-external mysql-connector-python mysql-connector-python==1.2.3 
 >     pip install -q twonicornweb
 
-NOTE: if you have an internal pypi server you may need to add '--extra-index-url=https://pypi.python.org/simple/' on the end of the install command for mysql-connector-python.
+NOTE: if you have an internal pypi server you may need to add this on the end of the install command for mysql-connector-python:
+
+`--extra-index-url=https://pypi.python.org/simple/` 
 
 ## Artifact Injection
 
