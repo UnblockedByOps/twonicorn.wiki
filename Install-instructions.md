@@ -36,12 +36,20 @@ NOTE: if you have an internal pypi server you may need to add this on the end of
 
 ### Install configs
 
->    cd /tmp
+    cd /tmp
     git clone https://github.com/CityGrid/twonicorn.git
     cd twonicorn/conf
     cp twonicorn-secrets.ini /app/twonicorn_web/secrets/twonicorn.ini
     chmod 750 /app/twonicorn_web/secrets/
     chown -R apache: /app/twonicorn_web/secrets/
+    vim /app/twonicorn_web/secrets/twonicorn.ini
+    cp twonicorn-web.ini /app/twonicorn_web/conf/
+    vim /app/twonicorn_web/conf/twonicorn-web.ini
+    cp twonicorn.wsgi /app/twonicorn_web/conf/
+    vim /app/twonicorn_web/conf/twonicorn.wsgi
+    cp twonicorn-httpd-2.4.conf /etc/httpd/conf.d/twonicorn-httpd.conf
+    vim /etc/httpd/conf.d/twonicorn-httpd.conf
+
 
 
 >    cp twonicorn-web.ini /app/twonicorn_web/conf/
