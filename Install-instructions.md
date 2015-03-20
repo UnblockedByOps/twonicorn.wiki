@@ -1,3 +1,5 @@
+![](https://github.com/CityGrid/twonicorn/blob/master/twonicornweb/static/logo_small.gif)
+
 # Requirements
 
 * apache-httpd-2.x
