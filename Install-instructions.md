@@ -50,16 +50,35 @@ NOTE: if you have an internal pypi server you may need to add this on the end of
     cp twonicorn-httpd-2.4.conf /etc/httpd/conf.d/twonicorn-httpd.conf
 
 
-
-
->    cp twonicorn-web.ini /app/twonicorn_web/conf/
-
->    cp twonicorn.wsgi /app/twonicorn_web/conf/
-
->    cp twonicorn-httpd-2.4.conf /etc/httpd/conf.d/twonicorn-httpd.conf
-
-
-
 ## Artifact Injection
+
+### Install Software
+
+    yum install git curl
+
+    rpm -ivh http://yum.puppetlabs.com/puppetlabs-release-el-7.noarch.rpm
+    yum install facter
+
+    rpm -iUvh http://dl.fedoraproject.org/pub/epel/7/x86_64/e/epel-release-7-5.noarch.rpm
+    yum install -y python-pip
+    pip install gitpython
+
+### Install deploy script and config
+
+    mkdir -p /app/twonicorn/{bin,conf/facter,logs,manifests,tmp/artifact}
+
+NOTE: the tmp, manifests, and logs dirs will need to be writeable by whatever user is running deploy.py
+
+    cd /tmp
+    git clone https://github.com/CityGrid/twonicorn.git
+    cd twonicorn
+    cp bin/deploy.py /app/twonicorn/bin/
+    cp conf/twonicorn-client.conf /app/twonicorn/conf/twonicorn.conf
+
+# Need something about the function of this file
+
+    cp conf/ct_hostname.rb /app/twonicorn/conf/facter/ct_hostname.rb
+
+
 
 ## Artifact Deployment
