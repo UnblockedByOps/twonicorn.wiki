@@ -13,6 +13,15 @@
 
 ## Database
 
+If you are using an RDS instance, you will need to enable the use of triggers. To do so, follow these steps:
+
+    Open the RDS web console.
+    Open the “Parameter Groups” tab.
+    Find your Parameter Group.
+    Select it and issue “Edit Parameters”.
+    Look for the parameter ‘log_bin_trust_function_creators’ and set its value to ’1′.
+    Save the changes.
+
 ## Web UI
 
 ### Getting started
