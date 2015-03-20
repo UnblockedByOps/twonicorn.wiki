@@ -52,6 +52,36 @@ NOTE: if you have an internal pypi server you may need to add this on the end of
 
 ## Artifact Injection
 
+### Install software
+
+    yum install -y git
+    rpm -iUvh http://dl.fedoraproject.org/pub/epel/7/x86_64/e/epel-release-7-5.noarch.rpm
+    yum install -y python-pip
+    pip install gitpython
+    rpm -ivh http://yum.puppetlabs.com/puppetlabs-release-el-7.noarch.rpm
+    yum install facter
+
+### Install deploy script and config
+
+    mkdir -p /app/twonicorn/{bin,conf/facter,logs,secrets}
+
+    cd /tmp
+    git clone https://github.com/CityGrid/twonicorn.git
+    cd twonicorn
+    cp bin/inject.py /app/twonicorn/bin/
+    cp conf/twonicorn-client.conf /app/twonicorn/conf/twonicorn.conf
+
+Note:  Protect this file with appropriate permissions as needed. Must be readable by the user that runs the inject script.
+
+    cp conf/twonicorn-secrets.conf /app/twonicorn/secrets/twonicorn.conf
+
+TODO: Need something about the facts this file needs to provide and how they're used.
+
+    cp conf/ct_hostname.rb /app/twonicorn/conf/facter/ct_hostname.rb
+
+
+## Artifact Deployment
+
 ### Install Software
 
     yum install git curl
@@ -78,7 +108,3 @@ NOTE: the tmp, manifests, and logs dirs will need to be writeable by whatever us
 TODO: Need something about the facts this file needs to provide and how they're used.
 
     cp conf/ct_hostname.rb /app/twonicorn/conf/facter/ct_hostname.rb
-
-
-
-## Artifact Deployment
