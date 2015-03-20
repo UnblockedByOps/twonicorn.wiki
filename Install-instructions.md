@@ -28,6 +28,8 @@ If you are using an RDS instance, you will need to enable the use of triggers. T
 
 Import the schema from `db/twonicorn-schema.sql`
 
+### Import data
+
 TODO: Need explanation/instructions on what the urls/envs mean and how to customize them.
 
 Import the data from `db/twonicorn-data.sql`
