@@ -1,3 +1,5 @@
+[[_TOC_]]
+
 # Requirements
 
 * apache-httpd-2.x
