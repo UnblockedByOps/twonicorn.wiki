@@ -13,6 +13,8 @@
 
 ## Database
 
+### RDS Triggers
+
 If you are using an RDS instance, you will need to enable the use of triggers. To do so, follow these steps:
 
     Open the RDS web console.
@@ -21,6 +23,14 @@ If you are using an RDS instance, you will need to enable the use of triggers. T
     Select it and issue “Edit Parameters”.
     Look for the parameter ‘log_bin_trust_function_creators’ and set its value to ’1′.
     Save the changes.
+
+### Import schema
+
+Import the schema from `db/twonicorn-schema.sql`
+
+TODO: Need explanation/instructions on what the urls/envs mean and how to customize them.
+
+Import the data from `db/twonicorn-data.sql`
 
 ## Web UI
 
