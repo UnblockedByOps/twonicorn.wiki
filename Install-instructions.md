@@ -84,7 +84,7 @@ NOTE: if you have an internal pypi server you may need to add this on the end of
     rpm -ivh http://yum.puppetlabs.com/puppetlabs-release-el-7.noarch.rpm
     yum install facter
 
-### Install deploy script and config
+### Install inject script and config
 
     mkdir -p /app/twonicorn/{bin,conf/facter,logs,secrets}
 
