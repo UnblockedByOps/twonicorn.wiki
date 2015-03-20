@@ -75,7 +75,7 @@ NOTE: the tmp, manifests, and logs dirs will need to be writeable by whatever us
     cp bin/deploy.py /app/twonicorn/bin/
     cp conf/twonicorn-client.conf /app/twonicorn/conf/twonicorn.conf
 
-# Need something about the function of this file
+TODO: Need something about the function of this file
 
     cp conf/ct_hostname.rb /app/twonicorn/conf/facter/ct_hostname.rb
 
