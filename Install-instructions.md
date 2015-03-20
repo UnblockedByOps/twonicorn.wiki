@@ -21,7 +21,7 @@ Theoretically any modern websever with ssl and wsgi support will work, but for t
 
 ### Install Software
 
->     yum install -y httpd mod_ssl mod_wsgi python-virtualenv gcc openldap-devel git
+    yum install -y httpd mod_ssl mod_wsgi python-virtualenv gcc openldap-devel git
     mkdir -p /app/twonicorn_web/{conf,secrets}
     cd /app/twonicorn_web/
     virtualenv venv
@@ -32,7 +32,7 @@ Theoretically any modern websever with ssl and wsgi support will work, but for t
 
 NOTE: if you have an internal pypi server you may need to add this on the end of the install command for mysql-connector-python:
 
-`--extra-index-url=https://pypi.python.org/simple/` 
+    --extra-index-url=https://pypi.python.org/simple/
 
 ### Install configs
 
@@ -42,13 +42,13 @@ NOTE: if you have an internal pypi server you may need to add this on the end of
     cp twonicorn-secrets.ini /app/twonicorn_web/secrets/twonicorn.ini
     chmod 750 /app/twonicorn_web/secrets/
     chown -R apache: /app/twonicorn_web/secrets/
-    vim /app/twonicorn_web/secrets/twonicorn.ini
+
     cp twonicorn-web.ini /app/twonicorn_web/conf/
-    vim /app/twonicorn_web/conf/twonicorn-web.ini
+
     cp twonicorn.wsgi /app/twonicorn_web/conf/
-    vim /app/twonicorn_web/conf/twonicorn.wsgi
+
     cp twonicorn-httpd-2.4.conf /etc/httpd/conf.d/twonicorn-httpd.conf
-    vim /etc/httpd/conf.d/twonicorn-httpd.conf
+
 
 
 
