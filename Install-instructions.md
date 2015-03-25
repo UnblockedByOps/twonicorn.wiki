@@ -118,7 +118,7 @@ TODO: Need something about the facts this file needs to provide and how they're 
 
 ### Install deploy script and config
 
-    mkdir -p /app/twonicorn/{bin,conf/facter,logs,manifests,tmp/artifact}
+    mkdir -p /app/twonicorn/{bin,conf/facter,logs,manifests,tmp/artifact,secrets}
 
 NOTE: the tmp, manifests, and logs dirs will need to be writeable by whatever user is running deploy.py
 
@@ -127,6 +127,10 @@ NOTE: the tmp, manifests, and logs dirs will need to be writeable by whatever us
     cd twonicorn
     cp bin/deploy.py /app/twonicorn/bin/
     cp conf/twonicorn-client.conf /app/twonicorn/conf/twonicorn.conf
+
+Note:  Protect this file with appropriate permissions as needed. Must be readable by the user that runs the deploy script.
+
+    cp conf/twonicorn-client-secrets.conf /app/twonicorn/secrets
 
 TODO: Need something about the facts this file needs to provide and how they're used.
 
