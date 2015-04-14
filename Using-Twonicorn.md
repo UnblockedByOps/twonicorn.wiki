@@ -40,7 +40,7 @@ NOTE: Package Name is required for this type.
 
 ## Update your build jobs
 ### Calling inject.py
-The inject.py script requires a custom written wrapper in order to determine the inputs that it needs. This allows for the inject.py script to take a consistent set of inputs and be used with any build or CI system you wish. An example wrapper script has been included in the `bin directory that is based on building artifacts/confs with jenkins. You can use this script as written, customize it to fit youe environment, or write your own from scratch.
+The inject.py script requires a custom written wrapper in order to determine the inputs that it needs. This allows for the inject.py script to take a consistent set of inputs and be used with any build or CI system you wish. An example wrapper script has been included in the `bin` directory that is based on building artifacts/confs with jenkins. You can use this script as written, customize it to fit your environment, or write your own from scratch.
 
 ## Update your application init script
 
