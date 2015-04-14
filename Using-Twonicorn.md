@@ -55,3 +55,19 @@ In your application's init script, in the start function prior to actually start
     fi
 
 The APP_ID should match the application id that you created in twonicorn. If the twonicorn process fails for any reason the application will continue to start with the code/conf it already has.
+
+
+
+
+# Development Workflow
+Code and configuration is checked into an SCM system and built via jobs (jenkins. travis ci, team city, etc.). At the end of the build job, we call the inject_wrapper script which in turn calls inject.py with the needed inputs, which then updates the twonicorn database with new artifact assignments. Deploying then just becomes a matter of  restarting the application on the server where it runs. When the application is restarted, it checks in with the twonicorn API to see if there are any new artifact assignments for the application, and if so, downloads and installs them prior to starting back up.
+
+## Dev/Qat releases
+Artifacts/confs that are built for the dev and qat environments are automatically made live immediately. This means that they will be installed on dev/qat servers the next time the application is restarted. Production artifacts require being "promoted" before they will be installed.
+
+## Production Releases
+When an artifact is built for qa, or conf change is committed to the prd folder, when inject.py is run, it will produce a link to a "promote to prod url" such as this:
+
+07:44:15 INFO    - Promote to prod url: https://twonicorn.mycompany.com/promote?deploy_id=4&artifact_id=218&to_env=prd&commit=false
+
+The promote to prod URL link(s) (one for each conf and artifact) is what you will need in order to perform a production release. Then, all that has to happen is that someone with 'promote to prod' permission in twonicorn will click on the link(s) and approve the promotion to production. The "promotes" the artifact/conf to the active state in production, after which the application is restarted and the new code deployed.
