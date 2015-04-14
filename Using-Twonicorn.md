@@ -41,9 +41,11 @@ NOTE: Package Name is required for this type.
 ## Update your application init script
 In your application's init script, in the start function prior to actually starting the application, add the following:
 
-    APP_ID=2
+    APP_ID=1
     su - $APP_USER -c "/app/twonicorn/bin/deploy.py -i ${APP_ID}"
     # If it fails, throw an error but keep going.
     if [[ $? -ne 0 ]] ; then
       echo -e "\nERROR - The twonicorn process failed.\n"
     fi
+
+The APP_ID should match the application id that you created in twonicorn.
