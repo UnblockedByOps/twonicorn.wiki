@@ -38,7 +38,13 @@ When the deploy script is run on the server(s) running the application, it detec
 
 NOTE: Package Name is required for this type.
 
+## Update your build jobs
+### Calling inject.py
+The inject.py script requires a custom written wrapper in order to determine the inputs that it needs. This allows for the inject.py script to take a consistent set of inputs and be used with any build or CI system you wish. An example wrapper script has been included in the `bin directory that is based on building artifacts/confs with jenkins. You can use this script as written, customize it to fit youe environment, or write your own from scratch.
+
 ## Update your application init script
+
+### Calling deploy.py
 In your application's init script, in the start function prior to actually starting the application, add the following:
 
     APP_ID=1
