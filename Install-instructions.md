@@ -97,11 +97,9 @@ NOTE: if you have an internal pypi server you may need to add this on the end of
 Note:  Protect this file with appropriate permissions as needed. Must be readable by the user that runs the inject script.
 
     cp conf/twonicorn-secrets.conf /app/twonicorn/secrets/twonicorn.conf
-
-TODO: Need something about the facts this file needs to provide and how they're used.
-
     cp conf/ct_hostname.rb /app/twonicorn/conf/facter/ct_hostname.rb
 
+You will need to customize this file to suit your environment. Please see the section on understanding ct_hostname.rb to for more information on the purpose of this file.
 
 ## Artifact Deployment
 
@@ -131,7 +129,16 @@ NOTE: the tmp, manifests, and logs dirs will need to be writeable by whatever us
 Note:  Protect this file with appropriate permissions as needed. Must be readable by the user that runs the deploy script.
 
     cp conf/twonicorn-client-secrets.conf /app/twonicorn/secrets
-
-TODO: Need something about the facts this file needs to provide and how they're used.
-
     cp conf/ct_hostname.rb /app/twonicorn/conf/facter/ct_hostname.rb
+
+You will need to customize this file to suit your environment. Please see the section on understanding ct_hostname.rb to for more information on the purpose of this file.
+
+# Understanding ct_hostname.rb
+Twonicorn requires two custom facts in order to function. These are provided via ct_hostname.rb, and are as follows.
+
+## ct_env
+ The ct_env fact determines what environment a server is for (dev, qat, or prd), which in turn determines what code gets deployed to a given box. Code that is assigned to the dev environment in twonicorn gets deployed to servers with the dev ct_env fact, qat to qat, and prd to prd.
+## ct_loc
+  The ct_loc fact determines the location of the server. This is used in conjunction with the repo_urls table in the database to determine where a given client (server) will download it's artifacts from. 
+
+For example, say that you deploy your war files to a nexus repository. You have servers in a datacenter in Dallas, TX and EC2 instances in Amazon. You don't want open a firewall to allow EC2 hosts to connect inbound to your datcenter, so you decide to mirror your nexus repository to an EC2 instance. When a client in the Dallas datacenter contacts the twonicorn API, it passes the fact 'ct_loc => dfw', twonicorn looks up the correct repo url for nexus in dfw, and provides the client with the download link to the nexus repository that lives in your datacenter. Conversely, if the client was in EC2, it would pass the fact 'ct_loc => ec2', and twonicorn would return the download link mapped to your nexus repository in EC2. This allows you to specify multiple urls for the same repository that make sense based on geography/security and the configuration of your infrastructure.
