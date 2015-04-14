@@ -48,4 +48,4 @@ In your application's init script, in the start function prior to actually start
       echo -e "\nERROR - The twonicorn process failed.\n"
     fi
 
-The APP_ID should match the application id that you created in twonicorn.
+The APP_ID should match the application id that you created in twonicorn. If the twonicorn process fails for any reason the application will continue to start with the code it already has.
