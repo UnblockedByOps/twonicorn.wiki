@@ -6,6 +6,7 @@ Twonicorn was born out of the need to have artifacts and configuration that are 
 
 ![](https://github.com/CityGrid/twonicorn/blob/master/resources/overview.png)
 
-## Install
+## [Install](https://github.com/CityGrid/twonicorn/wiki/Install-instructions)
 
-[Instructions](https://github.com/CityGrid/twonicorn/wiki/Install-instructions)
+## [Usage](https://github.com/CityGrid/twonicorn/wiki/Using-Twonicorn)
+
